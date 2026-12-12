@@ -8,13 +8,13 @@
   <meta name="theme-color" content="#fffaf0">
   <link rel="canonical" href="https://jinwenxin0001-gif.github.io/">
   <link rel="icon" type="image/svg+xml" href="assets/cat.svg">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
   <script>
     try {
       if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <script defer src="site.js?v=2"></script>
+  <script defer src="site.js?v=3"></script>
   <script defer src="tabby.js"></script>
 </head>
 <body>
@@ -150,6 +150,17 @@
   </main>
   <footer class="wrap">
     <span>© 2026 Jinwen</span>
+    <span class="visits" hidden>
+      <svg width="20" height="18" viewBox="0 0 20 18" shape-rendering="crispEdges" aria-hidden="true">
+        <path fill="#29283b" d="M1 4h3v1h1V1h1V0h3v1h2V0h3v1h1v4h1V4h3v1h1v4h-1v1h-3v2h1v4h-1v1h-1v1h-4v-1H9v1H5v-1H4v-1H3v-4h1v-2H1V9H0V5h1z"/>
+        <path fill="#ff9b46" d="M1 5h3v4H2V8H1zM6 1h2v1h1v3H6zm6 0h2v4h-3V2h1zm4 4h3v3h-1v1h-2zM8 8h4v1h1v1h1v2h2v4h-1v1h-4v-1H9v1H5v-1H4v-4h2v-2h1V9h1z"/>
+        <path fill="#fff3c0" d="M6 2h1v2H6zm6 0h1v1h-1zM6 12h1v-2h2v1H8v2H6z"/>
+        <path fill="#e26534" d="M13 12h2v1h1v2h-1v1h-3v-1h1z"/>
+      </svg>
+      <span data-en="Page views">累计访问</span>
+      <span class="visit-total"><strong id="visit-count">…</strong><span class="visit-unit" hidden data-en="">次</span></span>
+      <span class="visit-error" hidden data-en="Unavailable">暂不可用</span>
+    </span>
     <a class="more" href="#home"><span data-en="Back to top">回到顶部</span><svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
   </footer>
 </body>

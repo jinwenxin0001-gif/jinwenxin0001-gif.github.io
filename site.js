@@ -90,4 +90,41 @@
     window.addEventListener(event, markSection, {passive: true});
   }
   markSection();
+
+  // One page view per visible production load. Never count previews or in-page actions.
+  const canonical = new URL(document.querySelector('link[rel="canonical"]').href);
+  if (location.origin !== canonical.origin) return;
+  const visits = document.querySelector('.visits');
+  visits.hidden = false;
+  async function getCount(action) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5500);
+    try {
+      const response = await fetch('https://abacus.jasoncameron.dev/' + action + '/' + canonical.hostname + '/visits', {
+        signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer',
+        cache: 'no-store', redirect: 'error'
+      });
+      if (!response.ok) throw new Error('Counter unavailable');
+      const { value } = await response.json();
+      if (!Number.isSafeInteger(value) || value < 0) throw new Error('Invalid count');
+      return value;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  async function showVisits() {
+    if (document.visibilityState !== 'visible') return;
+    document.removeEventListener('visibilitychange', showVisits);
+    try {
+      // A lost response might already have been counted. Only retry with a read.
+      const total = await getCount('hit').catch(() => getCount('get'));
+      document.querySelector('#visit-count').textContent = total.toLocaleString('en-US');
+      visits.querySelector('.visit-unit').hidden = false;
+    } catch {
+      visits.querySelector('.visit-total').hidden = true;
+      visits.querySelector('.visit-error').hidden = false;
+    }
+  }
+  document.addEventListener('visibilitychange', showVisits);
+  showVisits();
 })();
