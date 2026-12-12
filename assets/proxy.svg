@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" shape-rendering="crispEdges">
+  <title>VS Code Codex SSH Proxy</title>
+  <!-- Window and title bar -->
+  <path fill="#29283b" d="M4 3h24v2h2v22h-2v2H4v-2H2V5h2z"/>
+  <path fill="#b7a1f4" d="M4 5h24v5H4z"/>
+  <path fill="#efe8ff" d="M4 5h22v1H5v4H4z"/>
+  <path fill="#857acb" d="M26 5h2v5h-2z"/>
+  <path fill="#29283b" d="M6 7h2v2H6zM10 7h2v2h-2zM14 7h2v2h-2zM22 7h3v2h-3z"/>
+  <!-- Terminal -->
+  <path fill="#665996" d="M4 12h24v15H4z"/>
+  <path fill="#4d457a" d="M4 12h24v2H6v11H4z"/>
+  <path fill="#9585d0" d="M26 14h2v13H4v-2h22z"/>
+  <path fill="#fff9de" d="M8 15h3v2h2v2h2v2h-2v2h-2v2H8v-3h2v-1h2v-2h-2v-1H8zM16 22h8v2h-8z"/>
+</svg>
