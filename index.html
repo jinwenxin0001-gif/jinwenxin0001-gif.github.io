@@ -8,13 +8,14 @@
   <meta name="theme-color" content="#fffaf0">
   <link rel="canonical" href="https://jinwenxin0001-gif.github.io/">
   <link rel="icon" type="image/svg+xml" href="assets/cat.svg">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <script>
     try {
       if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <script defer src="site.js"></script>
+  <script defer src="site.js?v=2"></script>
+  <script defer src="tabby.js"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -79,8 +80,13 @@
       </div>
       <div class="scene">
         <img src="assets/desk.webp" fetchpriority="high" width="1536" height="1024" alt="橘猫在复古电脑上打盹，旁边放着咖啡和绿植。">
+        <canvas class="sprite" width="192" height="80" aria-hidden="true" hidden></canvas>
         <button class="cat" type="button" aria-label="摸摸小猫" hidden></button>
         <span class="purr" aria-live="polite"></span>
+        <button type="button" class="motion" hidden>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zm6 0h4v12H9z"/></svg>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h2v1h2v1h2v1h2v1h2v1h2v2h-2v1h-2v1H9v1H7v1H5v1H3z"/></svg>
+        </button>
       </div>
     </div>
     <section class="wrap projects" id="projects" aria-labelledby="project-title">

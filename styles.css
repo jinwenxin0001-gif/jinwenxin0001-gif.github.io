@@ -155,27 +155,72 @@ nav a[aria-current]::after, nav a:hover::after { transform: scaleX(1); }
 .outbound { width: 15px; height: 15px; stroke-width: 2.6; }
 .scene { position: relative; width: 100%; transform: translateX(1.5%); }
 .scene img { width: 100%; height: auto; }
+/* The 192 × 128 desktop has an extra 22 pixels of headroom above the monitor. */
+.sprite {
+  width: 100%;
+  height: auto;
+  position: absolute;
+  inset: -17.1875% 0 auto;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+.scene.animated img {
+  clip-path: polygon(0 0, 29.167% 0, 29.167% 25.78%, 67.1875% 25.78%,
+    67.1875% 43.75%, 77.6% 43.75%, 77.6% 0, 100% 0, 100% 100%, 0 100%);
+}
 .cat {
   position: absolute;
-  left: 31%;
-  width: 42%;
-  top: 2%;
-  height: 21%;
-  border-radius: 40%;
+  left: 29%;
+  width: 44%;
+  top: -4%;
+  height: 29%;
+  border-radius: 35%;
   cursor: grab;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 .cat:active { cursor: grabbing; }
+.animated .cat::after {
+  content: "";
+  position: absolute;
+  left: 89%;
+  top: 65%;
+  width: 28%;
+  height: 95%;
+  border-radius: 45%;
+}
+.motion {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel);
+  color: var(--muted);
+  opacity: .8;
+  transition: opacity .15s;
+}
+.motion svg { width: 14px; height: 14px; fill: currentColor; }
+.motion:not(.paused) svg + svg, .motion.paused svg:first-child { display: none; }
+@media (hover: hover) {
+  .scene:not(:hover) .motion:not(:focus-visible):not(.paused) { opacity: 0; }
+  .motion:hover { opacity: 1; color: var(--ink); }
+}
 .purr {
   position: absolute;
-  bottom: 91%;
-  left: 46%;
+  bottom: 100%;
+  left: 55%;
   color: var(--ink);
   font: bold 17px/1.2 var(--mono);
   background: var(--panel);
   box-shadow: 3px 3px var(--shadow);
   border: 2px solid var(--edge);
   border-radius: 8px;
-  padding: 9px 14px;
+  padding: 7px 11px;
   pointer-events: none;
   transform: rotate(5deg);
 }
@@ -261,6 +306,7 @@ footer .more { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microso
   .actions { justify-content: center; margin-top: 24px; gap: 18px; }
   .button { padding: 0 19px; height: 47px; font-size: 16px; }
   .scene { width: min(99%,420px); justify-self: center; transform: translateX(1%); }
+  .purr { font-size: 14px; bottom: 99.5%; padding: 4px 8px; }
   .section-head { gap: 14px; margin-bottom: 21px; }
   h2 { font-size: 22px; gap: 9px; }
   .more { font-size: 14px; gap: 5px; }
@@ -276,7 +322,7 @@ footer .more { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microso
   .preferences { margin-left: 12px; gap: 2px; }
   .preferences::before { margin-right: 4px; height: 18px; }
   .preferences .icon { width: 19px; }
-  .hero { padding-top: 43px; padding-bottom: 44px; gap: 38px; }
+  .hero { padding-top: 43px; padding-bottom: 44px; gap: 46px; }
   .project { padding: 21px; }
   .project img { position: static; width: 44px; height: 44px; margin-bottom: 13px; }
   .project .icon { top: 21px; right: 19px; }

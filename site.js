@@ -59,8 +59,10 @@
   cat.addEventListener('click', () => {
     clearTimeout(meowTimer);
     const sounds = en ? ['Meow!', 'Purr…', 'Zzz…'] : ['喵～', '呼噜呼噜', 'Zzz…'];
+    const reaction = pets++ % sounds.length;
+    cat.dispatchEvent(new CustomEvent('pet', { detail: reaction }));
     bubble.classList.remove('pop');
-    bubble.textContent = sounds[pets++ % sounds.length];
+    bubble.textContent = sounds[reaction];
     requestAnimationFrame(() => bubble.classList.add('pop'));
     meowTimer = setTimeout(() => { bubble.textContent = ''; }, 1800);
   });
